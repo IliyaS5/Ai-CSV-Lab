@@ -135,7 +135,7 @@ async function fitModel(rows,spec,onProgress){
  const valid=[];for(let i=0;i<rows.length;i++){const y=rowTarget(rows[i],spec);if(y!==null&&Number.isFinite(y))valid.push(i);}
  if(valid.length<30)throw new Error('تعداد ردیف‌های معتبر برای آموزش مدل کافی نیست.');
  shuffle(valid);
- const testN=Math.max(20,Math.min(3000,Math.floor(valid.length*.2)));
+ const testN=Math.max(20,Math.floor(valid.length*.2));
  const testIdx=valid.slice(0,testN),trainCandidates=valid.slice(testN);
  const trainN=Math.min(spec.maxTrain||12000,trainCandidates.length);
  const trainIdx=trainCandidates.slice(0,trainN);
