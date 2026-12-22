@@ -2,126 +2,234 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI CSV Lab | آزمایشگاه تحلیل داده</title>
+<title>AI CSV Lab | آزمایشگاه داده و پیش‌بینی</title>
 <style>
-:root{--bg:#0a1020;--panel:#111d31;--panel2:#17263d;--line:#263b57;--txt:#edf4ff;--muted:#9aacc4;--teal:#5eead4;--blue:#60a5fa;--gold:#fbbf24;--red:#fb7185;--green:#4ade80}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#18385b 0,transparent 45%),var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif}
-header{border-bottom:1px solid var(--line);padding:17px max(18px,calc((100% - 1180px)/2));display:flex;justify-content:space-between;align-items:center;background:#0a1020dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#0d9488,#2563eb);display:grid;place-items:center;font-weight:bold}.brand h1{font-size:17px;margin:0}.brand small{color:var(--muted)}
-main{max-width:1180px;margin:28px auto;padding:0 18px}.intro{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:22px}.intro h2{margin:0 0 8px;font-size:26px}.intro p{margin:0;color:var(--muted);line-height:1.9;font-size:13px}.chip{border:1px solid #23685e;color:var(--teal);background:#0d2b2c;padding:8px 12px;border-radius:30px;font-size:12px;white-space:nowrap}
-.layout{display:grid;grid-template-columns:280px 1fr;gap:16px}.panel{background:linear-gradient(155deg,#142239,#101a2b);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}.panel h3{margin:0 0 14px;font-size:15px}.dataset-list{display:grid;gap:8px}.dataset{background:#0d192b;border:1px solid var(--line);padding:12px;border-radius:11px;text-align:right;color:var(--txt);cursor:pointer;display:flex;gap:10px;align-items:center}.dataset:hover,.dataset.active{border-color:var(--teal);background:#103034}.dataset .emoji{font-size:21px}.dataset b{display:block;font-size:13px}.dataset small{color:var(--muted);font-size:11px}
-.content{display:grid;gap:16px}.hero-card{display:flex;align-items:center;justify-content:space-between;gap:14px}.hero-card h3{font-size:19px;margin:0 0 7px}.hero-card p{color:var(--muted);font-size:12px;line-height:1.8;margin:0}.tag{background:#20354e;color:#b9cce3;padding:6px 9px;border-radius:20px;font-size:11px;white-space:nowrap}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{border:1px solid var(--line);background:#0d192b;color:#b9c9dc;padding:8px 12px;border-radius:9px;cursor:pointer;font:inherit;font-size:12px}.tab.active{background:#0c3534;color:var(--teal);border-color:#267b70}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#0d192b;border:1px solid var(--line);border-radius:12px;padding:13px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:22px;margin-top:7px}
-.tablewrap{overflow:auto;max-height:270px;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th,td{text-align:right;padding:10px;border-bottom:1px solid var(--line)}th{background:#172a43;color:var(--teal);position:sticky;top:0}td{color:#d5e0ee}
-.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:grid;gap:6px}.field label{font-size:12px;color:var(--muted)}input,select{width:100%;background:#0a1728;border:1px solid #344a67;border-radius:9px;padding:11px;color:var(--txt);font:inherit;font-size:13px}input:focus,select:focus{outline:1px solid var(--teal);border-color:var(--teal)}
-.btn{background:linear-gradient(120deg,#0d9488,#2563eb);border:0;border-radius:10px;padding:12px 17px;color:white;font-weight:bold;cursor:pointer;font:inherit;font-size:13px}.btn.secondary{background:#243750;border:1px solid #3b5575}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
-.result{display:none;margin-top:16px;border:1px solid var(--line);border-radius:13px;padding:16px;background:#0c192a}.result.show{display:block}.result .big{font-size:25px;font-weight:bold;margin:5px 0}.prob{height:10px;background:#263a54;border-radius:20px;overflow:hidden;margin:12px 0}.prob>div{height:100%;background:linear-gradient(90deg,#f97316,#4ade80);width:50%}.explain{font-size:12px;color:#c5d2e3;line-height:2}.notice{font-size:11px;color:var(--muted);line-height:1.9;margin-top:12px}.pill{font-size:11px;border-radius:20px;padding:5px 8px;background:#183c34;color:#a7f3d0}.footer{text-align:center;color:#71849e;font-size:11px;padding:30px}
-@media(max-width:820px){.layout{grid-template-columns:1fr}.dataset-list{grid-template-columns:repeat(2,1fr)}.intro{align-items:flex-start;flex-direction:column}}@media(max-width:520px){.dataset-list,.formgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.hero-card{align-items:flex-start;flex-direction:column}}
-</style></head>
+:root{--bg:#08111f;--panel:#101d31;--panel2:#162842;--line:#29415f;--txt:#edf5ff;--muted:#9bb0c9;--teal:#5eead4;--blue:#60a5fa;--green:#4ade80;--gold:#fbbf24;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% -15%,#1b436b 0,transparent 42%),var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif}
+header{padding:16px max(18px,calc((100% - 1260px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:#08111fdf;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#0d9488,#2563eb);display:grid;place-items:center;font-weight:bold;font-size:18px}.brand h1{font-size:17px;margin:0 0 4px}.brand small{color:var(--muted);font-size:11px}
+.status{border:1px solid #285f58;background:#0d292d;color:var(--teal);border-radius:24px;padding:8px 12px;font-size:11px}
+main{max-width:1260px;margin:26px auto;padding:0 18px}.intro{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:20px}.intro h2{font-size:25px;margin:0 0 8px}.intro p{font-size:13px;color:var(--muted);line-height:1.9;margin:0;max-width:850px}.layout{display:grid;grid-template-columns:265px 1fr;gap:16px}.panel{background:linear-gradient(155deg,#14243b,#0e1a2c);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}.panel h3{margin:0 0 13px;font-size:15px}
+.dataset-list{display:grid;gap:8px}.dataset{background:#0b1728;border:1px solid var(--line);padding:11px;border-radius:11px;text-align:right;color:var(--txt);cursor:pointer;display:flex;gap:10px;align-items:center;width:100%;font:inherit}.dataset:hover,.dataset.active{border-color:var(--teal);background:#103034}.dataset .emoji{font-size:21px}.dataset b{display:block;font-size:12px}.dataset small{color:var(--muted);font-size:10px}.dataset .count{margin-right:auto;white-space:nowrap;color:#bfd0e5;font-size:10px}
+.content{display:grid;gap:15px}.hero{display:flex;justify-content:space-between;align-items:center;gap:14px}.hero h3{font-size:19px;margin:0 0 7px}.hero p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}.tag{background:#203650;color:#c5d8ed;padding:6px 10px;border-radius:20px;font-size:11px;white-space:nowrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{border:1px solid var(--line);background:#0b1728;color:#c0d0e3;padding:9px 13px;border-radius:9px;cursor:pointer;font:inherit;font-size:12px}.tab.active{background:#0d3433;color:var(--teal);border-color:#277d72}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.stat{background:#0b1728;border:1px solid var(--line);border-radius:11px;padding:12px}.stat small{color:var(--muted);font-size:10px}.stat strong{display:block;font-size:20px;margin-top:7px;overflow-wrap:anywhere}
+.tablewrap{overflow:auto;max-height:360px;border:1px solid var(--line);border-radius:10px;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:11px;white-space:nowrap}th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line)}th{background:#172a43;color:var(--teal);position:sticky;top:0}td{color:#d6e2ef}
+.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field{display:grid;gap:6px;min-width:0}.field label{font-size:11px;color:var(--muted)}input,select{width:100%;background:#091728;border:1px solid #344d6c;border-radius:9px;padding:10px;color:var(--txt);font:inherit;font-size:12px;min-width:0}input:focus,select:focus{outline:1px solid var(--teal);border-color:var(--teal)}
+.btn{background:linear-gradient(120deg,#0d9488,#2563eb);border:0;border-radius:10px;padding:11px 16px;color:white;font-weight:bold;cursor:pointer;font:inherit;font-size:12px}.btn.secondary{background:#203650;border:1px solid #405b7a}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.result{display:none;margin-top:15px;border:1px solid #286c61;border-radius:13px;padding:15px;background:#0c2829}.result.show{display:block}.result .big{font-size:21px;font-weight:bold;margin:7px 0}.prob{height:9px;background:#263a54;border-radius:20px;overflow:hidden;margin:11px 0}.prob>div{height:100%;background:linear-gradient(90deg,#f97316,#4ade80);width:50%}.explain{font-size:11px;color:#c5d2e3;line-height:1.9}.notice{font-size:11px;color:var(--muted);line-height:1.9;margin-top:11px}.pill{font-size:10px;border-radius:20px;padding:5px 8px;background:#183c34;color:#a7f3d0}.loading{display:none;color:var(--gold);font-size:12px;line-height:2;margin:8px 0}.loading.show{display:block}.source{font-size:10px;color:#90a7c3}.source a{color:#7dd3fc;text-decoration:none}.source a:hover{text-decoration:underline}.footer{text-align:center;color:#71849e;font-size:10px;padding:28px 12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.dataset-list{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.dataset-list,.formgrid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.intro,.hero{align-items:flex-start;flex-direction:column}.intro h2{font-size:21px}header{position:static}}
+</style>
+</head>
 <body>
-<header><div class="brand"><div class="logo">AI</div><div><h1>AI CSV Lab</h1><small>آزمایشگاه تعاملی تحلیل داده</small></div></div><span class="chip">● ۵ مجموعه داده آماده</span></header>
+<header><div class="brand"><div class="logo">AI</div><div><h1>AI CSV Lab</h1><small>آزمایشگاه تعاملی داده و یادگیری ماشین</small></div></div><span class="status">● دیتاست‌های استاندارد و کامل</span></header>
 <main>
-<div class="intro"><div><h2>داده را انتخاب کن، تحلیل را تجربه کن</h2><p>بدون آپلود فایل؛ پنج مجموعه‌داده نمونه داخل خود سایت قرار دارند. داده‌ها را مرور کن و در بخش تایتانیک نتیجه احتمالی را با واردکردن مشخصات مسافر ببین.</p></div><span class="tag">نسخه تعاملی ۲.۰</span></div>
+<div class="intro"><div><h2>داده‌های واقعی‌تر، آزمایش‌های جدی‌تر</h2><p>یک مجموعه‌داده را انتخاب کنید؛ فایل کامل CSV دریافت می‌شود، تعداد رکوردها و نمونه داده‌ها نمایش داده می‌شود و یک مدل یادگیری ماشین در مرورگر با بخشی از داده‌ها آموزش می‌بیند. سپس مشخصات جدید را وارد کنید و خروجی مدل را ببینید.</p></div><span class="tag">نسخه 3.0 · شش دیتاست</span></div>
 <div class="layout">
-<aside class="panel"><h3>مجموعه‌داده‌ها</h3><div class="dataset-list" id="datasetList">
-<button class="dataset active" data-id="titanic"><span class="emoji">🚢</span><span><b>تایتانیک</b><small>بقای مسافران</small></span></button>
-<button class="dataset" data-id="sales"><span class="emoji">🛍️</span><span><b>فروش فروشگاه</b><small>درآمد و سفارش‌ها</small></span></button>
-<button class="dataset" data-id="finance"><span class="emoji">💳</span><span><b>تراکنش مالی</b><small>تراکنش‌های نمونه</small></span></button>
-<button class="dataset" data-id="students"><span class="emoji">🎓</span><span><b>عملکرد دانشجویان</b><small>نمره و حضور</small></span></button>
-<button class="dataset" data-id="weather"><span class="emoji">🌦️</span><span><b>آب‌وهوا</b><small>دما و بارش</small></span></button>
-</div><p class="notice">هر مجموعه‌داده شامل CSV نمونه تعبیه‌شده در همین صفحه است. برای استفاده از این نسخه نیازی به انتخاب یا بارگذاری فایل نیست.</p></aside>
+<aside class="panel"><h3>انتخاب مجموعه‌داده</h3><div class="dataset-list" id="datasetList">
+<button class="dataset active" data-id="titanic"><span class="emoji">🚢</span><span><b>Titanic · تایتانیک</b><small>پیش‌بینی بقا</small></span><span class="count">891</span></button>
+<button class="dataset" data-id="diabetes"><span class="emoji">🩺</span><span><b>Pima Diabetes · دیابت</b><small>دسته‌بندی دیابت</small></span><span class="count">768</span></button>
+<button class="dataset" data-id="adult"><span class="emoji">👥</span><span><b>Adult Income · درآمد</b><small>درآمد بالای ۵۰ هزار دلار</small></span><span class="count">32,561</span></button>
+<button class="dataset" data-id="bank"><span class="emoji">🏦</span><span><b>Bank Marketing · بانک</b><small>پذیرش سپرده مدت‌دار</small></span><span class="count">45,211</span></button>
+<button class="dataset" data-id="wine"><span class="emoji">🍇</span><span><b>Wine Quality · کیفیت شراب</b><small>کیفیت ۷ یا بالاتر</small></span><span class="count">1,599</span></button>
+<button class="dataset" data-id="housing"><span class="emoji">🏠</span><span><b>California Housing · مسکن</b><small>تخمین ارزش خانه</small></span><span class="count">20,640</span></button>
+</div><p class="notice">ردیف‌های کامل فایل برای تحلیل و آموزش مدل خوانده می‌شوند؛ در جدول پیش‌نمایش فقط ۱۲ ردیف اول برای خوانایی نشان داده می‌شود. فایل کامل را می‌توانید به‌صورت CSV دریافت کنید.</p></aside>
 <section class="content">
-<div class="panel hero-card"><div><h3 id="dataTitle">🚢 تایتانیک — آیا مسافر زنده می‌ماند؟</h3><p id="dataDesc">نمونه‌ای آموزشی از داده‌های مسافران کشتی تایتانیک و عوامل مرتبط با بقا.</p></div><span class="tag" id="rowTag">۱۲ ردیف نمونه</span></div>
-<div class="panel"><div class="tabs"><button class="tab" data-tab="preview">پیش‌نمایش CSV</button><button class="tab active" data-tab="predict">آزمایش پیش‌بینی و ورود اطلاعات</button></div>
-<div id="previewTab" style="display:none"><div class="stats"><div class="stat"><small>ردیف نمونه</small><strong id="rowCount">۱۲</strong></div><div class="stat"><small>تعداد ستون</small><strong id="colCount">۸</strong></div><div class="stat"><small>نوع داده</small><strong id="dataKind">ترکیبی</strong></div></div><div style="height:14px"></div><div class="tablewrap"><table id="dataTable"></table></div><div class="actions"><button class="btn secondary" id="downloadCsv">دریافت همین CSV</button></div></div>
-<div id="predictTab"><div id="predictIntro" class="notice" style="margin:0 0 14px">مشخصات یک مسافر فرضی را وارد کنید تا تخمین آموزشی بقا محاسبه شود.</div>
-<div id="titanicForm">
-<div class="formgrid">
-<div class="field"><label>سن مسافر (سال)</label><input id="age" type="number" min="0" max="100" value="25"></div>
-<div class="field"><label>جنسیت</label><select id="sex"><option value="female">زن</option><option value="male">مرد</option></select></div>
-<div class="field"><label>کلاس بلیت</label><select id="pclass"><option value="1">درجه یک</option><option value="2">درجه دو</option><option value="3" selected>درجه سه</option></select></div>
-<div class="field"><label>همراهان خانوادگی (والد/فرزند/همسر/خواهر/برادر)</label><input id="family" type="number" min="0" max="10" value="0"></div>
-<div class="field"><label>محل سوار شدن</label><select id="embarked"><option value="S">ساوت‌همپتون (S)</option><option value="C">شربورگ (C)</option><option value="Q">کوئینزتاون (Q)</option></select></div>
-<div class="field"><label>قیمت بلیت (اختیاری)</label><input id="fare" type="number" min="0" value="15"></div>
-</div><div class="actions"><button class="btn" id="predictBtn">پیش‌بینی بقا</button><button class="btn secondary" id="resetBtn">بازنشانی</button></div>
-<div class="result" id="result"><span class="pill">نتیجه تخمینی مدل آموزشی</span><div class="big" id="verdict"></div><div id="probText" class="notice"></div><div class="prob"><div id="probBar"></div></div><div class="explain" id="reason"></div></div>
-<div class="notice">توجه: این پیش‌بینی، مدل واقعی آموزش‌دیده روی کل داده‌های تایتانیک نیست؛ از قواعد ساده و وزن‌دهی آموزشی بر اساس الگوهای تاریخی استفاده می‌کند. نتیجه قطعی یا قابل اتکا برای تصمیم واقعی نیست.</div>
-</div><div id="otherPredict" style="display:none"><div id="modelForm"></div><div class="result" id="modelResult"><span class="pill">نتیجه تخمینی مدل آموزشی</span><div class="big" id="modelVerdict"></div><div id="modelProb" class="notice"></div><div class="prob"><div id="modelBar"></div></div><div class="explain" id="modelReason"></div></div><div class="notice">این خروجی‌ها تخمین‌های آموزشی و مبتنی بر قواعد/الگوهای ساده همین داده‌های نمونه هستند؛ مدل آماری اعتبارسنجی‌شده یا هوش مصنوعی ابری نیستند و برای تصمیم‌های واقعی نباید به آن‌ها اتکا کرد.</div></div>
-</div></div>
-<div class="panel"><h3>درباره تحلیل</h3><p class="notice" style="margin:0">در این نسخه، مجموعه‌داده‌ها در خود کد سایت ذخیره شده‌اند و اطلاعاتی به سرور ارسال نمی‌شود. موتور پیش‌بینی تایتانیک یک تخمین ساده و شفاف است؛ اتصال به مدل یادگیری ماشین واقعی و تحلیل هوش مصنوعی ابری می‌تواند در مرحله بعد اضافه شود.</p></div>
-</section></div></main><div class="footer">AI CSV Lab · نسخه نمایشی تعاملی · داده‌های نمونه و آموزشی</div>
+<div class="panel hero"><div><h3 id="dataTitle">🚢 تایتانیک — پیش‌بینی بقای مسافر</h3><p id="dataDesc">مجموعه آموزشی استاندارد مسافران تایتانیک، شامل ۸۹۱ رکورد و مشخصات مسافر.</p></div><span class="tag" id="datasetBadge">در حال بارگذاری</span></div>
+<div class="panel">
+<div class="tabs"><button class="tab active" data-tab="predict">آزمایش پیش‌بینی</button><button class="tab" data-tab="preview">پیش‌نمایش و دانلود CSV</button></div>
+<div id="predictTab">
+<div id="loading" class="loading show">در حال دریافت CSV کامل و آموزش مدل؛ لطفاً چند لحظه صبر کنید…</div>
+<div id="modelStatus" class="notice">مدل هنوز آماده نشده است.</div>
+<div id="formFields" class="formgrid"></div>
+<div class="actions"><button class="btn" id="predictBtn" disabled>اجرای پیش‌بینی</button><button class="btn secondary" id="resetBtn" disabled>بازنشانی مقادیر</button></div>
+<div class="result" id="result"><span class="pill" id="resultType">نتیجه مدل</span><div class="big" id="verdict"></div><div id="probText" class="notice"></div><div class="prob"><div id="probBar"></div></div><div class="explain" id="reason"></div></div>
+<div class="notice" id="modelDisclaimer"></div>
+</div>
+<div id="previewTab" style="display:none">
+<div class="stats">
+<div class="stat"><small>تعداد رکوردهای کامل</small><strong id="rowCount">—</strong></div>
+<div class="stat"><small>تعداد ستون‌ها</small><strong id="colCount">—</strong></div>
+<div class="stat"><small>نوع مسئله</small><strong id="taskType">—</strong></div>
+<div class="stat"><small>هدف پیش‌بینی</small><strong id="targetName">—</strong></div>
+</div>
+<div class="tablewrap"><table id="dataTable"></table></div>
+<div class="actions"><button class="btn secondary" id="downloadCsv" disabled>دریافت CSV کامل</button></div>
+<div class="notice" id="dataSource"></div>
+</div>
+</div>
+<div class="panel"><h3>روش آموزش و اعتبارسنجی</h3><p class="notice" id="trainingInfo" style="margin:0">پس از انتخاب دیتاست، داده‌ها به بخش آموزش و آزمون تقسیم می‌شوند. دقت روی داده‌های آزمون گزارش می‌شود؛ رکوردهای آزمون در آموزش مدل استفاده نمی‌شوند.</p><p class="notice" style="margin-bottom:0">مدل‌ها در مرورگر شما اجرا می‌شوند. داده‌ها برای این نسخه به سرور هوش مصنوعی ارسال نمی‌شوند. این پروژه آموزشی است و خروجی آن جایگزین تشخیص پزشکی، تصمیم بانکی یا ارزش‌گذاری حرفه‌ای نیست.</p></div>
+</section>
+</div>
+</main>
+<div class="footer">AI CSV Lab · دیتاست‌های آموزشی با ذکر منبع · مدل‌ها برای آموزش و آزمایش</div>
 <script>
-const datasets={
-titanic:{title:'🚢 تایتانیک — آیا مسافر زنده می‌ماند؟',desc:'نمونه آموزشی از مسافران تایتانیک؛ متغیرهایی مانند سن، جنسیت و کلاس بلیت.',kind:'ترکیبی',headers:['PassengerId','Name','Sex','Age','Pclass','SibSp','Parch','Fare','Survived'],rows:[
-[1,'Braund, Mr. Owen','male',22,3,1,0,7.25,0],[2,'Cumings, Mrs. John','female',38,1,1,0,71.28,1],[3,'Heikkinen, Miss. Laina','female',26,3,0,0,7.92,1],[4,'Futrelle, Mrs. Jacques','female',35,1,1,0,53.1,1],[5,'Allen, Mr. William','male',35,3,0,0,8.05,0],[6,'Moran, Mr. James','male',null,3,0,0,8.46,0],[7,'McCarthy, Mr. Timothy','male',54,1,0,0,51.86,0],[8,'Palsson, Master. Gosta','male',2,3,3,1,21.08,0],[9,'Johnson, Mrs. Oscar','female',27,3,0,2,11.13,1],[10,'Nasser, Mrs. Nicholas','female',14,2,1,0,30.07,1],[11,'Sandstrom, Miss. Marguerite','female',4,3,1,1,16.7,1],[12,'Bonnell, Miss. Elizabeth','female',58,1,0,0,26.55,1]]},
-sales:{title:'🛍️ فروش فروشگاه',desc:'داده ساختگی سفارش‌ها، دسته‌بندی، تعداد و مبلغ فروش.',kind:'عددی و متنی',headers:['OrderID','Date','Category','Units','UnitPrice','Revenue','Region'],rows:[[1001,'2026-01-02','Electronics',2,120,240,'North'],[1002,'2026-01-03','Home',3,35,105,'West'],[1003,'2026-01-04','Books',5,12,60,'South'],[1004,'2026-01-05','Electronics',1,980,980,'East'],[1005,'2026-01-06','Fashion',4,25,100,'North'],[1006,'2026-01-07','Home',2,45,90,'West'],[1007,'2026-01-08','Books',8,10,80,'South'],[1008,'2026-01-09','Fashion',3,30,90,'East'],[1009,'2026-01-10','Electronics',1,150,150,'North'],[1010,'2026-01-11','Home',6,18,108,'West'],[1011,'2026-01-12','Books',2,14,28,'South'],[1012,'2026-01-13','Fashion',7,22,154,'East']]},
-finance:{title:'💳 تراکنش‌های مالی',desc:'تراکنش‌های فرضی برای تمرین بررسی مبلغ، نوع تراکنش و وضعیت.',kind:'عددی و متنی',headers:['TransactionID','Date','Type','Amount','Status','Account'],rows:[[501,'2026-02-01','Credit',1200,'Cleared','A-01'],[502,'2026-02-01','Debit',350,'Cleared','A-02'],[503,'2026-02-02','Debit',85,'Pending','A-01'],[504,'2026-02-03','Credit',2400,'Cleared','A-03'],[505,'2026-02-03','Debit',9990,'Review','A-02'],[506,'2026-02-04','Debit',120,'Cleared','A-04'],[507,'2026-02-05','Credit',750,'Cleared','A-01'],[508,'2026-02-06','Debit',65,'Pending','A-03'],[509,'2026-02-07','Credit',1800,'Cleared','A-04'],[510,'2026-02-08','Debit',430,'Cleared','A-02'],[511,'2026-02-09','Debit',55,'Cleared','A-01'],[512,'2026-02-10','Credit',620,'Review','A-03']]},
-students:{title:'🎓 عملکرد دانشجویان',desc:'اطلاعات ساختگی حضور، ساعات مطالعه و نمره پایانی.',kind:'عددی و متنی',headers:['StudentID','StudyHours','Attendance','Assignments','FinalScore','Passed'],rows:[[1,8,95,9,88,'Yes'],[2,3,70,6,61,'Yes'],[3,1,45,3,38,'No'],[4,10,98,10,96,'Yes'],[5,5,80,7,72,'Yes'],[6,2,55,4,49,'No'],[7,7,90,8,83,'Yes'],[8,4,65,5,57,'No'],[9,9,92,9,91,'Yes'],[10,6,85,8,78,'Yes'],[11,0,30,1,22,'No'],[12,5,75,7,69,'Yes']]},
-weather:{title:'🌦️ داده‌های آب‌وهوا',desc:'مشاهدات ساختگی دما، رطوبت، بارش و سرعت باد.',kind:'عددی',headers:['Date','City','TempC','Humidity','RainMM','WindKmh'],rows:[['2026-03-01','Berlin',8,72,2.1,14],['2026-03-02','Berlin',10,65,0,11],['2026-03-03','Leipzig',9,80,4.5,18],['2026-03-04','Leipzig',12,60,0,9],['2026-03-05','Munich',6,75,1.2,12],['2026-03-06','Munich',14,52,0,8],['2026-03-07','Berlin',15,48,0,7],['2026-03-08','Leipzig',11,88,7.8,22],['2026-03-09','Munich',13,55,0,10],['2026-03-10','Berlin',7,82,3.3,17],['2026-03-11','Leipzig',16,50,0,6],['2026-03-12','Munich',18,45,0,5]]}
+const BASE_HEADERS_ADULT=['age','workclass','fnlwgt','education','education_num','marital_status','occupation','relationship','race','sex','capital_gain','capital_loss','hours_per_week','native_country','income'];
+const DATASETS={
+titanic:{title:'🚢 تایتانیک — پیش‌بینی بقای مسافر',desc:'فایل آموزشی تایتانیک با ۸۹۱ مسافر و ۱۲ ستون. هدف، تخمین بقا بر اساس مشخصات مسافر است.',url:'data/titanic.csv',header:true,delimiter:',',task:'classification',target:'Survived',targetTitle:'بقا',positive:'احتمال بقا بیشتر',negative:'احتمال عدم بقا بیشتر',maxTrain:891,epochs:100,numeric:['Age','Pclass','SibSp','Parch','Fare'],categorical:['Sex','Embarked'],labels:{Age:'سن مسافر (سال)',Pclass:'کلاس بلیت (۱ تا ۳)',SibSp:'تعداد همسر/خواهر/برادر همراه',Parch:'تعداد والد/فرزند همراه',Fare:'قیمت بلیت',Sex:'جنسیت',Embarked:'محل سوار شدن'},options:{Sex:['female','male'],Embarked:['S','C','Q']},zeroMissing:[],source:'Kaggle Titanic training dataset (891 passenger records)',sourceUrl:'https://github.com/kaggle-crew/titanic/blob/master/data/train.csv',refUrl:'https://www.kaggle.com/competitions/titanic'},
+diabetes:{title:'🩺 دیابت Pima — برآورد نتیجه مثبت',desc:'پایگاه داده Pima Indians Diabetes با ۷۶۸ رکورد و ۸ ویژگی پزشکی به‌علاوه ستون هدف.',url:'data/pima-diabetes.csv',header:true,delimiter:',',task:'classification',target:'Outcome',targetTitle:'نتیجه دیابت',positive:'مدل به سمت کلاس مثبت متمایل است',negative:'مدل به سمت کلاس منفی متمایل است',maxTrain:768,epochs:110,numeric:['Pregnancies','Glucose','BloodPressure','SkinThickness','Insulin','BMI','DiabetesPedigreeFunction','Age'],categorical:[],labels:{Pregnancies:'تعداد بارداری',Glucose:'گلوکز خون',BloodPressure:'فشار خون دیاستولیک',SkinThickness:'ضخامت چین پوستی',Insulin:'انسولین سرم',BMI:'شاخص توده بدنی BMI',DiabetesPedigreeFunction:'شاخص سابقه خانوادگی دیابت',Age:'سن (سال)'},zeroMissing:['Glucose','BloodPressure','SkinThickness','Insulin','BMI'],source:'Pima Indians Diabetes Database · public CSV mirror',sourceUrl:'https://github.com/zhouzhiqi/PimaIndiansDiabetes/blob/master/data/diabetes.csv',refUrl:'https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database'},
+adult:{title:'👥 Adult Census — تخمین گروه درآمدی',desc:'داده‌های سرشماری درآمد بزرگسالان؛ این فایل شامل ۳۲٬۵۶۱ رکورد بخش آموزشی از مجموعه استاندارد Adult است.',url:'https://raw.githubusercontent.com/sasgilmer/Census_Income/main/adult.csv',header:false,headers:BASE_HEADERS_ADULT,delimiter:',',task:'classification',target:'income',targetTitle:'درآمد بالای ۵۰ هزار دلار',positive:'درآمد بیشتر از ۵۰٬۰۰۰ دلار در سال',negative:'درآمد حداکثر ۵۰٬۰۰۰ دلار در سال',maxTrain:10000,epochs:45,numeric:['age','education_num','capital_gain','capital_loss','hours_per_week'],categorical:['workclass','education','marital_status','occupation','relationship','race','sex','native_country'],labels:{age:'سن',education_num:'سطح تحصیلات (کد عددی)',capital_gain:'سود سرمایه',capital_loss:'زیان سرمایه',hours_per_week:'ساعات کار در هفته',workclass:'نوع اشتغال',education:'تحصیلات',marital_status:'وضعیت تأهل',occupation:'شغل',relationship:'وضعیت خانوادگی',race:'گروه ثبت‌شده در داده',sex:'جنسیت ثبت‌شده در داده',native_country:'کشور مبدأ'},zeroMissing:[],source:'Adult / Census Income · UCI data training partition (32,561 records)',sourceUrl:'https://github.com/sasgilmer/Census_Income/blob/main/adult.csv',refUrl:'https://archive.ics.uci.edu/dataset/2/adult'},
+bank:{title:'🏦 Bank Marketing — پیش‌بینی پذیرش سپرده',desc:'داده کامل بازاریابی تلفنی بانک پرتغال با ۴۵٬۲۱۱ رکورد و ۱۷ ستون. متغیر مدت تماس از ورودی مدل حذف شده چون پس از تماس معلوم می‌شود.',url:'https://raw.githubusercontent.com/Rawanmalharbi/UCI-Bank-Marketing/main/bank-full.csv',header:true,delimiter:';',task:'classification',target:'y',targetTitle:'پذیرش سپرده',positive:'احتمال پذیرش سپرده بیشتر',negative:'احتمال عدم پذیرش سپرده بیشتر',maxTrain:12000,epochs:45,numeric:['age','balance','day','campaign','pdays','previous'],categorical:['job','marital','education','default','housing','loan','contact','month','poutcome'],labels:{age:'سن مشتری',balance:'موجودی حساب',day:'روز آخرین تماس',campaign:'تعداد تماس در کمپین',pdays:'روز از تماس قبلی (۱- یعنی بدون تماس قبلی)',previous:'تعداد تماس‌های قبلی',job:'شغل',marital:'وضعیت تأهل',education:'تحصیلات',default:'اعتبار معوق',housing:'وام مسکن',loan:'وام شخصی',contact:'روش تماس',month:'ماه تماس',poutcome:'نتیجه کمپین قبلی'},zeroMissing:[],source:'UCI Bank Marketing · bank-full.csv · 45,211 records',sourceUrl:'https://github.com/Rawanmalharbi/UCI-Bank-Marketing/blob/main/bank-full.csv',refUrl:'https://archive.ics.uci.edu/dataset/222/bank+marketing'},
+wine:{title:'🍇 Wine Quality — تخمین کیفیت شراب قرمز',desc:'داده‌های آزمایش شیمیایی ۱٬۵۹۹ نمونه شراب قرمز؛ مدل تشخیص می‌دهد امتیاز حسی کیفیت به ۷ یا بالاتر می‌رسد یا خیر.',url:'data/wine-quality-red.csv',header:true,delimiter:',',task:'classification',target:'quality',targetTitle:'کیفیت ۷ یا بالاتر',positive:'کیفیت خوب (امتیاز ۷ به بالا)',negative:'کیفیت معمولی (امتیاز کمتر از ۷)',maxTrain:1599,epochs:100,numeric:['fixed acidity','volatile acidity','citric acid','residual sugar','chlorides','free sulfur dioxide','total sulfur dioxide','density','pH','sulphates','alcohol'],categorical:[],labels:{'fixed acidity':'اسیدیته ثابت','volatile acidity':'اسیدیته فرار','citric acid':'اسید سیتریک','residual sugar':'قند باقی‌مانده','chlorides':'کلریدها','free sulfur dioxide':'دی‌اکسید گوگرد آزاد','total sulfur dioxide':'دی‌اکسید گوگرد کل','density':'چگالی','pH':'مقدار pH','sulphates':'سولفات‌ها','alcohol':'درصد الکل'},zeroMissing:[],source:'UCI Wine Quality · red wine dataset (1,599 records)',sourceUrl:'https://github.com/Sargammaurya/winequality/blob/main/winequality-red.csv',refUrl:'https://archive.ics.uci.edu/dataset/186/wine+quality'},
+housing:{title:'🏠 California Housing — تخمین ارزش مسکن',desc:'مجموعه استاندارد مسکن کالیفرنیا با ۲۰٬۶۴۰ رکورد؛ مدل قیمت میانه خانه را بر اساس ویژگی‌های منطقه تخمین می‌زند.',url:'data/california-housing.csv',header:true,delimiter:',',task:'regression',target:'median_house_value',targetTitle:'ارزش میانه خانه (دلار)',maxTrain:14000,epochs:100,numeric:['longitude','latitude','housing_median_age','total_rooms','total_bedrooms','population','households','median_income'],categorical:['ocean_proximity'],labels:{longitude:'طول جغرافیایی',latitude:'عرض جغرافیایی',housing_median_age:'میانگین سن ساختمان (سال)',total_rooms:'تعداد کل اتاق‌ها در منطقه',total_bedrooms:'تعداد کل اتاق‌خواب‌ها',population:'جمعیت منطقه',households:'تعداد خانوارها',median_income:'درآمد میانه منطقه (واحد ۱۰٬۰۰۰ دلار)',ocean_proximity:'موقعیت نسبت به اقیانوس'},zeroMissing:[],source:'California Housing · scikit-learn / StatLib (20,640 records)',sourceUrl:'https://github.com/ageron/handson-ml2/blob/master/datasets/housing/housing.csv',refUrl:'https://scikit-learn.org/stable/datasets/real_world.html#california-housing-dataset'}
 };
-let current='titanic';
-function render(id){current=id;let d=datasets[id];document.querySelectorAll('.dataset').forEach(b=>b.classList.toggle('active',b.dataset.id===id));document.getElementById('dataTitle').textContent=d.title;document.getElementById('dataDesc').textContent=d.desc;document.getElementById('rowTag').textContent=d.rows.length+' ردیف نمونه';document.getElementById('rowCount').textContent=d.rows.length;document.getElementById('colCount').textContent=d.headers.length;document.getElementById('dataKind').textContent=d.kind;document.getElementById('dataTable').innerHTML='<thead><tr>'+d.headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+d.rows.map(r=>'<tr>'+r.map(v=>'<td>'+(v===null?'—':v)+'</td>').join('')+'</tr>').join('')+'</tbody>';document.getElementById('titanicForm').style.display=id==='titanic'?'block':'none';document.getElementById('otherPredict').style.display=id==='titanic'?'none':'block';document.getElementById('predictIntro').textContent=id==='titanic'?'مشخصات یک مسافر فرضی را وارد کنید تا تخمین آموزشی بقا محاسبه شود.':'اطلاعات خواسته‌شده را برای مجموعه «'+({sales:'فروش',finance:'تراکنش مالی',students:'دانشجویان',weather:'آب‌وهوا'}[id]||'داده')+'» وارد کنید و دکمه پیش‌بینی را بزنید.';document.getElementById('result').classList.remove('show');if(id!=='titanic')renderPredictor(id);}
-document.querySelectorAll('.dataset').forEach(b=>b.addEventListener('click',()=>{render(b.dataset.id);activateTab('predict')}));
-function activateTab(name){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));let p=name==='preview';document.getElementById('previewTab').style.display=p?'block':'none';document.getElementById('predictTab').style.display=p?'none':'block'}document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.tab)));
-document.getElementById('downloadCsv').onclick=()=>{let d=datasets[current],csv=[d.headers,...d.rows].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download=current+'.csv';a.click();URL.revokeObjectURL(a.href)};
-
-function renderPredictor(id){
- const forms={
- sales:'<h3>پیش‌بینی فروش سفارش</h3><div class="formgrid"><div class="field"><label>دسته محصول</label><select id="mCategory"><option>Electronics</option><option>Home</option><option>Books</option><option>Fashion</option></select></div><div class="field"><label>منطقه</label><select id="mRegion"><option>North</option><option>South</option><option>East</option><option>West</option></select></div><div class="field"><label>تعداد واحد</label><input id="mUnits" type="number" min="1" value="3"></div><div class="field"><label>قیمت هر واحد</label><input id="mPrice" type="number" min="0.01" step="0.01" value="40"></div></div><div class="actions"><button class="btn" id="mPredict">تخمین فروش</button></div>',
- finance:'<h3>ارزیابی ریسک تراکنش</h3><div class="formgrid"><div class="field"><label>نوع تراکنش</label><select id="mType"><option>Debit</option><option>Credit</option></select></div><div class="field"><label>مبلغ تراکنش</label><input id="mAmount" type="number" min="0" value="500"></div><div class="field"><label>حساب</label><select id="mAccount"><option>A-01</option><option>A-02</option><option>A-03</option><option>A-04</option></select></div></div><div class="actions"><button class="btn" id="mPredict">بررسی تراکنش</button></div>',
- students:'<h3>پیش‌بینی قبولی دانشجو</h3><div class="formgrid"><div class="field"><label>ساعات مطالعه</label><input id="mHours" type="number" min="0" max="80" value="6"></div><div class="field"><label>درصد حضور</label><input id="mAttendance" type="number" min="0" max="100" value="80"></div><div class="field"><label>تکالیف انجام‌شده (از ۱۰)</label><input id="mAssignments" type="number" min="0" max="10" value="7"></div><div class="field"><label>نمره فعلی (اختیاری)</label><input id="mScore" type="number" min="0" max="100" value="70"></div></div><div class="actions"><button class="btn" id="mPredict">پیش‌بینی قبولی</button></div>',
- weather:'<h3>پیش‌بینی احتمال بارندگی</h3><div class="formgrid"><div class="field"><label>شهر</label><select id="mCity"><option>Leipzig</option><option>Berlin</option><option>Munich</option></select></div><div class="field"><label>دما (°C)</label><input id="mTemp" type="number" min="-30" max="55" value="12"></div><div class="field"><label>رطوبت (%)</label><input id="mHumidity" type="number" min="0" max="100" value="75"></div><div class="field"><label>سرعت باد (km/h)</label><input id="mWind" type="number" min="0" max="200" value="12"></div></div><div class="actions"><button class="btn" id="mPredict">تخمین بارندگی</button></div>'
- };
- document.getElementById('modelForm').innerHTML=forms[id]||'';
- document.getElementById('modelResult').classList.remove('show');
- document.getElementById('mPredict').onclick=()=>{
-  let p=0,verdict='',reason='',label='';
-  const num=(x)=>Number(document.getElementById(x).value);
-  if(id==='sales'){
-   const u=num('mUnits'),price=num('mPrice'),cat=document.getElementById('mCategory').value,region=document.getElementById('mRegion').value;
-   if(!Number.isFinite(u)||!Number.isFinite(price)||u<1||price<=0){alert('تعداد و قیمت باید مثبت باشند.');return}
-   const revenue=u*price;
-   const avg={Electronics:270,Home:101,Books:56,Fashion:111}[cat];
-   p=Math.max(15,Math.min(95,50+(revenue-avg)/Math.max(avg,1)*18));
-   verdict='فروش برآوردی: '+revenue.toLocaleString('en-US',{maximumFractionDigits:2});
-   label='مبلغ فروش احتمالی (واحد پول مطابق ورودی)';
-   reason='محاسبه مبلغ بر اساس تعداد × قیمت واحد انجام شد. دسته محصول: '+cat+'؛ منطقه: '+region+'. شاخص نسبی فروش با میانگین همان دسته در ۱۲ ردیف نمونه مقایسه شده است. این پیش‌بینی زمانی نیست.';
-  }else if(id==='finance'){
-   const amount=num('mAmount'),type=document.getElementById('mType').value,account=document.getElementById('mAccount').value;
-   if(!Number.isFinite(amount)||amount<0){alert('مبلغ معتبر وارد کنید.');return}
-   const threshold=type==='Debit'?1200:2000;
-   p=Math.max(2,Math.min(98,amount>threshold?60+(amount-threshold)/threshold*25:amount>800?35:12));
-   verdict=p>=55?'نیازمند بررسی بیشتر':'ریسک غیرعادی پایین‌تر';
-   label='شاخص ریسک تقریبی: '+Math.round(p)+'٪';
-   reason='نوع: '+type+'؛ حساب: '+account+'؛ مبلغ با دامنه مبالغ تراکنش‌های نمونه مقایسه شده است. این امتیاز، تشخیص تقلب بانکی نیست و صرفاً یک هشدار ساده بر مبنای آستانه است.';
-  }else if(id==='students'){
-   const h=num('mHours'),a=num('mAttendance'),as=num('mAssignments'),s=num('mScore');
-   if([h,a,as,s].some(x=>!Number.isFinite(x))||h<0||h>80||a<0||a>100||as<0||as>10||s<0||s>100){alert('مقادیر واردشده خارج از محدوده مجاز است.');return}
-   const z=-5.0+.28*h+.045*a+.24*as+.025*s;
-   p=100/(1+Math.exp(-z));
-   verdict=p>=50?'احتمال قبولی بیشتر است':'احتمال عدم قبولی بیشتر است';
-   label='احتمال تخمینی قبولی: '+Math.round(p)+'٪';
-   reason='ساعات مطالعه، درصد حضور، تعداد تکالیف و نمره فعلی در یک امتیازدهی ساده ترکیب شدند. داده نمونه فقط ۱۲ دانشجو دارد؛ دقت تعمیم‌یافته از این نمونه قابل نتیجه‌گیری نیست.';
-  }else if(id==='weather'){
-   const t=num('mTemp'),h=num('mHumidity'),w=num('mWind'),city=document.getElementById('mCity').value;
-   if([t,h,w].some(x=>!Number.isFinite(x))||t< -30||t>55||h<0||h>100||w<0||w>200){alert('مقادیر آب‌وهوا معتبر نیستند.');return}
-   const z=-8+.075*h+.055*w-.035*Math.max(t-15,0)+.025*Math.max(10-t,0);
-   p=100/(1+Math.exp(-z));
-   verdict=p>=50?'احتمال بارندگی بیشتر است':'احتمال هوای بدون بارش بیشتر است';
-   label='احتمال تخمینی بارندگی: '+Math.round(p)+'٪';
-   reason='دما، رطوبت و سرعت باد برای '+city+' بررسی شدند. این امتیاز از یک رابطه ابتکاری آموزشی استفاده می‌کند و پیش‌بینی هواشناسی واقعی یا متصل به داده زنده نیست.';
-  }
-  document.getElementById('modelResult').classList.add('show');
-  document.getElementById('modelVerdict').textContent=verdict;
-  document.getElementById('modelProb').textContent=label;
-  document.getElementById('modelBar').style.width=Math.round(p)+'%';
-  document.getElementById('modelReason').textContent=reason;
- };
+const state={id:'titanic',rows:[],headers:[],raw:'',model:null,request:0};
+const $=id=>document.getElementById(id);
+function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function parseCSV(text,delimiter){
+ const out=[];let row=[],field='',quoted=false;
+ for(let i=0;i<text.length;i++){
+  const ch=text[i];
+  if(quoted){if(ch==='"'&&text[i+1]==='"'){field+='"';i++;}else if(ch==='"'){quoted=false;}else{field+=ch;}}
+  else if(ch==='"'){quoted=true;}
+  else if(ch===delimiter){row.push(field.trim());field='';}
+  else if(ch==='\n'){row.push(field.trim());if(row.some(v=>v!==''))out.push(row);row=[];field='';}
+  else if(ch!=='\r'){field+=ch;}
+ }
+ if(field.length||row.length){row.push(field.trim());if(row.some(v=>v!==''))out.push(row);}
+ return out;
 }
-
-document.getElementById('predictBtn').onclick=()=>{let age=Number(document.getElementById('age').value),sex=document.getElementById('sex').value,cls=Number(document.getElementById('pclass').value),fam=Number(document.getElementById('family').value),fare=Number(document.getElementById('fare').value),emb=document.getElementById('embarked').value;if(!Number.isFinite(age)||age<0||age>100||fam<0||fare<0){alert('لطفاً مقادیر معتبر وارد کنید.');return}
-let score=-1.05;if(sex==='female')score+=2.35;else score-=.15;if(cls===1)score+=1.05;else if(cls===2)score+=.45;else score-=.45;if(age<10)score+=.9;else if(age>60)score-=.35;if(fam>=1&&fam<=3)score+=.25;else if(fam>=5)score-=.65;if(fare>50)score+=.25;if(emb==='C')score+=.12;let prob=1/(1+Math.exp(-score));let pct=Math.round(prob*100);let survived=prob>=.5;document.getElementById('result').classList.add('show');document.getElementById('verdict').textContent=survived?'احتمال بقا بیشتر است 🟢':'احتمال عدم بقا بیشتر است 🔴';document.getElementById('probText').textContent='احتمال تخمینی بقا: '+pct+'٪ (صرفاً خروجی مدل ساده آموزشی)';document.getElementById('probBar').style.width=pct+'%';let reasons=[];reasons.push(sex==='female'?'جنسیت زن در این تخمین امتیاز مثبت دارد.':'جنسیت مرد در این تخمین امتیاز کمتری دارد.');reasons.push('کلاس '+cls+' بلیت در امتیازدهی لحاظ شد.');if(age<10)reasons.push('سن کم امتیاز مثبت دارد.');if(fam>=5)reasons.push('تعداد زیاد همراهان خانوادگی امتیاز را کاهش داده است.');if(fare>50)reasons.push('قیمت بالاتر بلیت اندکی امتیاز مثبت دارد.');document.getElementById('reason').innerHTML='دلایل مؤثر در تخمین:<br>• '+reasons.join('<br>• ');};
-document.getElementById('resetBtn').onclick=()=>{document.getElementById('age').value=25;document.getElementById('sex').value='female';document.getElementById('pclass').value=3;document.getElementById('family').value=0;document.getElementById('embarked').value='S';document.getElementById('fare').value=15;document.getElementById('result').classList.remove('show')};
-render('titanic');activateTab('predict');
-</script></body></html>
+function detectDelimiter(text){const line=(text.split(/\r?\n/)[0]||'');let commas=0,semis=0,quotes=false;for(let i=0;i<line.length;i++){if(line[i]==='"')quotes=!quotes;else if(!quotes&&line[i]===',')commas++;else if(!quotes&&line[i]===';')semis++;}return semis>commas?';':',';}
+function median(values){const a=values.filter(Number.isFinite).sort((x,y)=>x-y);if(!a.length)return 0;const m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2;}
+function numberValue(v,zeroMissing){if(v===null||v===undefined||String(v).trim()===''||String(v).trim()==='?')return null;const n=Number(String(v).trim());if(!Number.isFinite(n))return null;if(zeroMissing&&n===0)return null;return n;}
+function rowTarget(row,spec){const v=row[spec.target];if(spec.task==='regression'){const n=Number(v);return Number.isFinite(n)?n:null;}if(spec.id==='titanic')return Number(v)===1?1:0;if(spec.id==='diabetes')return Number(v)===1?1:0;if(spec.id==='adult')return String(v).trim().replace(/\.$/,'')==='>50K'?1:0;if(spec.id==='bank')return String(v).trim().toLowerCase()==='yes'?1:0;if(spec.id==='wine')return Number(v)>=7?1:0;return null;}
+function shuffle(a){let seed=8675309;for(let i=a.length-1;i>0;i--){seed=(seed*1664525+1013904223)>>>0;const j=seed%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+function sigmoid(z){if(z>30)return 1;if(z< -30)return 0;return 1/(1+Math.exp(-z));}
+function rowObjects(parsed,headers){return parsed.map(r=>{const o={};headers.forEach((h,i)=>o[h]=r[i]??'');return o;}).filter(o=>Object.values(o).some(v=>String(v).trim()!==''));}
+function makePrep(rows,trainIdx,spec){
+ const numeric={},levels={};let dims=0;
+ for(const key of spec.numeric){
+  const vals=trainIdx.map(i=>numberValue(rows[i][key],(spec.zeroMissing||[]).includes(key))).filter(v=>v!==null);
+  const med=median(vals),filled=trainIdx.map(i=>numberValue(rows[i][key],(spec.zeroMissing||[]).includes(key))??med);
+  const mean=filled.reduce((a,b)=>a+b,0)/Math.max(1,filled.length);
+  const sd=Math.sqrt(filled.reduce((a,b)=>a+(b-mean)*(b-mean),0)/Math.max(1,filled.length))||1;
+  numeric[key]={median:med,mean,sd,min:Math.min(...vals,med),max:Math.max(...vals,med)};dims++;
+ }
+ for(const key of spec.categorical){
+  const counts=new Map();trainIdx.forEach(i=>{const v=String(rows[i][key]??'').trim()||'Unknown';counts.set(v,(counts.get(v)||0)+1);});
+  const sorted=[...counts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,12).map(x=>x[0]);
+  levels[key]=sorted;dims+=sorted.length+1;
+ }
+ return {numeric,levels,dims};
+}
+function encode(row,spec,prep){
+ const x=new Float64Array(prep.dims);let p=0;
+ for(const key of spec.numeric){const st=prep.numeric[key];const v=numberValue(row[key],(spec.zeroMissing||[]).includes(key));let z=((v===null?st.median:v)-st.mean)/st.sd;x[p++]=Math.max(-8,Math.min(8,z));}
+ for(const key of spec.categorical){const v=String(row[key]??'').trim()||'Unknown';const ls=prep.levels[key];let found=ls.indexOf(v);if(found<0)found=ls.length;x[p+found]=1;p+=ls.length+1;}
+ return x;
+}
+function makeForm(spec,prep){
+ const all=[...spec.numeric.map(key=>({key,type:'number'})),...spec.categorical.map(key=>({key,type:'select'}))];
+ $('formFields').innerHTML=all.map(f=>{
+  const label=spec.labels[f.key]||f.key;
+  if(f.type==='select'){const opts=prep.levels[f.key]||[];return '<div class="field"><label for="field_'+escapeHTML(f.key)+'">'+escapeHTML(label)+'</label><select id="field_'+escapeHTML(f.key)+'">'+opts.map((v,i)=>'<option value="'+escapeHTML(v)+'" '+(i===0?'selected':'')+'>'+escapeHTML(v)+'</option>').join('')+'<option value="__OTHER__">سایر / مقدار خارج از فهرست</option></select></div>';}
+  const st=prep.numeric[f.key],step=Math.abs(st.median)<1?'0.01':'1';const val=Number.isFinite(st.median)?Number(st.median.toFixed(3)):0;
+  return '<div class="field"><label for="field_'+escapeHTML(f.key)+'">'+escapeHTML(label)+'</label><input id="field_'+escapeHTML(f.key)+'" type="number" step="'+step+'" value="'+val+'" placeholder="مقدار را وارد کنید"></div>';
+ }).join('');
+}
+function getFormRow(spec){const row={};for(const k of spec.numeric){const el=$('field_'+k);row[k]=el?el.value:'';}for(const k of spec.categorical){const el=$('field_'+k);row[k]=el?el.value:'';}return row;}
+const pause=()=>new Promise(resolve=>setTimeout(resolve,0));
+async function fitModel(rows,spec,onProgress){
+ const valid=[];for(let i=0;i<rows.length;i++){const y=rowTarget(rows[i],spec);if(y!==null&&Number.isFinite(y))valid.push(i);}
+ if(valid.length<30)throw new Error('تعداد ردیف‌های معتبر برای آموزش مدل کافی نیست.');
+ shuffle(valid);
+ const testN=Math.max(20,Math.min(3000,Math.floor(valid.length*.2)));
+ const testIdx=valid.slice(0,testN),trainCandidates=valid.slice(testN);
+ const trainN=Math.min(spec.maxTrain||12000,trainCandidates.length);
+ const trainIdx=trainCandidates.slice(0,trainN);
+ const prep=makePrep(rows,trainIdx,spec);
+ const X=trainIdx.map(i=>encode(rows[i],spec,prep));
+ const y=trainIdx.map(i=>rowTarget(rows[i],spec));
+ if(spec.task==='classification'){
+  const pos=y.filter(v=>v===1).length,neg=y.length-pos;
+  if(pos===0||neg===0)throw new Error('ستون هدف فقط یک کلاس دارد و آموزش ممکن نیست.');
+  const w=new Float64Array(prep.dims);let bias=Math.log((pos+.5)/(neg+.5));
+  const wp=trainN/(2*pos),wn=trainN/(2*neg),epochs=spec.epochs||60,lr=.13,lambda=.003;
+  for(let ep=0;ep<epochs;ep++){
+   const grad=new Float64Array(prep.dims);let gb=0;
+   for(let i=0;i<X.length;i++){
+    let z=bias;const xi=X[i];for(let j=0;j<w.length;j++)z+=w[j]*xi[j];
+    const e=(sigmoid(z)-y[i])*(y[i]===1?wp:wn);gb+=e;
+    for(let j=0;j<w.length;j++)grad[j]+=e*xi[j];
+   }
+   bias-=lr*gb/trainN;
+   for(let j=0;j<w.length;j++)w[j]-=lr*(grad[j]/trainN+lambda*w[j]);
+   if(ep%8===7){onProgress('در حال آموزش مدل طبقه‌بندی: '+(ep+1)+' از '+epochs+' دور');await pause();}
+  }
+  const predict=row=>{let z=bias,x=encode(row,spec,prep);for(let j=0;j<w.length;j++)z+=w[j]*x[j];return sigmoid(z);};
+  let tp=0,tn=0,fp=0,fn=0;for(const i of testIdx){const actual=rowTarget(rows[i],spec),pred=predict(rows[i])>=.5?1:0;if(actual===1&&pred===1)tp++;else if(actual===0&&pred===0)tn++;else if(actual===0)fp++;else fn++;}
+  const sens=tp+fn?tp/(tp+fn):0,speci=tn+fp?tn/(tn+fp):0;
+  return {task:'classification',predict,prep,trainN,testN,balancedAccuracy:(sens+speci)/2,accuracy:(tp+tn)/(tp+tn+fp+fn),positiveCount:pos,negativeCount:neg};
+ }else{
+  const ys=y,mean=ys.reduce((a,b)=>a+b,0)/ys.length,sd=Math.sqrt(ys.reduce((a,b)=>a+(b-mean)*(b-mean),0)/ys.length)||1;
+  const yn=ys.map(v=>(v-mean)/sd);const w=new Float64Array(prep.dims);let bias=0;
+  const epochs=spec.epochs||90,lr=.055,lambda=.025;
+  for(let ep=0;ep<epochs;ep++){
+   const grad=new Float64Array(prep.dims);let gb=0;
+   for(let i=0;i<X.length;i++){let z=bias;for(let j=0;j<w.length;j++)z+=w[j]*X[i][j];const e=z-yn[i];gb+=e;for(let j=0;j<w.length;j++)grad[j]+=e*X[i][j];}
+   bias-=lr*gb/trainN;for(let j=0;j<w.length;j++)w[j]-=lr*(grad[j]/trainN+lambda*w[j]);
+   if(ep%10===9){onProgress('در حال آموزش مدل رگرسیون: '+(ep+1)+' از '+epochs+' دور');await pause();}
+  }
+  const predict=row=>{let z=bias,x=encode(row,spec,prep);for(let j=0;j<w.length;j++)z+=w[j]*x[j];return mean+sd*z;};
+  let abs=0,sse=0,sst=0;const testY=testIdx.map(i=>rowTarget(rows[i],spec)),testMean=testY.reduce((a,b)=>a+b,0)/testY.length;
+  for(let j=0;j<testIdx.length;j++){const actual=testY[j],pred=predict(rows[testIdx[j]]);abs+=Math.abs(actual-pred);sse+=(actual-pred)**2;sst+=(actual-testMean)**2;}
+  return {task:'regression',predict,prep,trainN,testN,mae:abs/testN,r2:sst?1-sse/sst:0,targetMean:mean};
+ }
+}
+function formatNumber(x,d=1){return Number(x).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:0});}
+function renderTable(headers,rows){const sample=rows.slice(0,12);$('dataTable').innerHTML='<thead><tr>'+headers.map(h=>'<th>'+escapeHTML(h)+'</th>').join('')+'</tr></thead><tbody>'+sample.map(r=>'<tr>'+headers.map(h=>'<td>'+escapeHTML(r[h]??'')+'</td>').join('')+'</tr>').join('')+'</tbody>';}
+function serializeCSV(headers,rows,delimiter){const cell=v=>{const s=String(v??'');return '"'+s.replace(/"/g,'""')+'"';};return [headers.map(cell).join(delimiter),...rows.map(r=>headers.map(h=>cell(r[h])).join(delimiter))].join('\r\n');}
+function updateButtons(id){document.querySelectorAll('.dataset').forEach(b=>b.classList.toggle('active',b.dataset.id===id));}
+async function loadDataset(id){
+ const token=++state.request;state.id=id;state.model=null;state.rows=[];state.headers=[];updateButtons(id);
+ const spec=DATASETS[id];$('dataTitle').textContent=spec.title;$('dataDesc').textContent=spec.desc;$('datasetBadge').textContent='در حال بارگذاری';$('loading').classList.add('show');$('loading').textContent='در حال دریافت فایل CSV کامل…';$('modelStatus').textContent='در حال دریافت فایل داده‌ها.';$('formFields').innerHTML='';$('result').classList.remove('show');$('predictBtn').disabled=true;$('resetBtn').disabled=true;$('downloadCsv').disabled=true;$('trainingInfo').textContent='داده‌ها در حال دریافت هستند.';
+ try{
+  const res=await fetch(spec.url,{cache:'no-store'});if(!res.ok)throw new Error('دریافت فایل ناموفق بود. وضعیت: '+res.status);
+  const raw=await res.text();if(token!==state.request)return;state.raw=raw;
+  const delimiter=spec.delimiter||detectDelimiter(raw),parsed=parseCSV(raw,delimiter);
+  let headers,records;if(spec.header){headers=parsed[0].map(x=>String(x).trim());records=parsed.slice(1);}else{headers=spec.headers;records=parsed;}
+  const rows=rowObjects(records,headers);if(!rows.length)throw new Error('فایل CSV خالی است یا ساختار آن قابل خواندن نیست.');
+  state.headers=headers;state.rows=rows;
+  $('datasetBadge').textContent=formatNumber(rows.length,0)+' رکورد';$('rowCount').textContent=formatNumber(rows.length,0);$('colCount').textContent=headers.length;$('taskType').textContent=spec.task==='regression'?'رگرسیون':'طبقه‌بندی';$('targetName').textContent=spec.targetTitle;
+  renderTable(headers,rows);$('downloadCsv').disabled=false;
+  $('dataSource').innerHTML='منبع داده: <a href="'+escapeHTML(spec.refUrl)+'" target="_blank" rel="noopener">صفحه معرفی مجموعه‌داده</a> · فایل خام: <a href="'+escapeHTML(spec.sourceUrl)+'" target="_blank" rel="noopener">مشاهده CSV منبع</a>. '+escapeHTML(spec.source)+'.';
+  $('loading').textContent='CSV با موفقیت خوانده شد ('+formatNumber(rows.length,0)+' رکورد). اکنون مدل در حال آموزش است…';$('modelStatus').textContent='در حال آماده‌سازی ویژگی‌ها و جداسازی داده آموزش/آزمون.';
+  const model=await fitModel(rows,{...spec,id},msg=>{if(token===state.request)$('loading').textContent=msg;});
+  if(token!==state.request)return;state.model=model;makeForm(spec,model.prep);
+  $('loading').classList.remove('show');$('datasetBadge').textContent=formatNumber(rows.length,0)+' رکورد · مدل آماده';
+  $('predictBtn').disabled=false;$('resetBtn').disabled=false;
+  if(model.task==='classification'){
+   $('modelStatus').textContent='مدل طبقه‌بندی آماده است. آموزش: '+formatNumber(model.trainN,0)+' رکورد · آزمون جداگانه: '+formatNumber(model.testN,0)+' رکورد · دقت متوازن آزمون: '+formatNumber(model.balancedAccuracy*100,1)+'٪.';
+   $('trainingInfo').textContent='مدل با '+formatNumber(model.trainN,0)+' ردیف آموزش و با '+formatNumber(model.testN,0)+' ردیف جداگانه ارزیابی شده است. دقت متوازن آزمون: '+formatNumber(model.balancedAccuracy*100,1)+'٪؛ این معیار میانگین حساسیت دو کلاس است.';
+  }else{
+   $('modelStatus').textContent='مدل رگرسیون آماده است. آموزش: '+formatNumber(model.trainN,0)+' رکورد · آزمون: '+formatNumber(model.testN,0)+' رکورد · خطای مطلق میانگین: $'+formatNumber(model.mae,0)+' · R²: '+formatNumber(model.r2,3)+'.';
+   $('trainingInfo').textContent='مدل با '+formatNumber(model.trainN,0)+' ردیف آموزش دیده و روی '+formatNumber(model.testN,0)+' ردیف جداگانه ارزیابی شده است. MAE: $'+formatNumber(model.mae,0)+' · R²: '+formatNumber(model.r2,3)+'.';
+  }
+  $('modelDisclaimer').textContent= id==='diabetes'?'هشدار: این دیتاست تاریخی مربوط به زنان جامعه Pima است. خروجی صرفاً تمرین مدل‌سازی است و ابزار تشخیص پزشکی یا توصیه درمانی نیست.':id==='adult'?'توجه: این فایل بخش آموزشی Adult با ۳۲٬۵۶۱ رکورد است؛ UCI تعداد کل مجموعه استاندارد را ۴۸٬۸۴۲ رکورد اعلام می‌کند. بعضی ویژگی‌های جمعیت‌شناختی می‌توانند سوگیری داشته باشند.':id==='bank'?'توجه: برای جلوگیری از نشت اطلاعات، ستون duration که مدت تماس پس از انجام تماس مشخص می‌شود در آموزش مدل استفاده نشده است.':id==='wine'?'تعریف این تمرین: کیفیت خوب به‌صورت امتیاز حسی ۷ یا بیشتر در نظر گرفته شده است.':id==='housing'?'هدف این تمرین ارزش میانه خانه در داده تاریخی سرشماری کالیفرنیا است؛ برآورد، قیمت روز بازار نیست.':'مدل با داده‌های همین مجموعه آموزش دیده است؛ پیش‌بینی احتمال قطعی تاریخی یا تضمین نتیجه مسافر نیست.';
+ }catch(err){if(token!==state.request)return;$('loading').classList.remove('show');$('datasetBadge').textContent='خطا در بارگذاری';$('modelStatus').textContent='مشکل در بارگذاری یا آموزش: '+err.message;$('trainingInfo').textContent='بارگذاری یا آموزش کامل نشد. اتصال اینترنت و در دسترس بودن فایل منبع را بررسی کنید.';}
+}
+function runPrediction(){
+ const spec=DATASETS[state.id],model=state.model;if(!model)return;
+ const row=getFormRow(spec);
+ for(const key of spec.numeric){if(row[key]!==''&&!Number.isFinite(Number(row[key]))){alert('مقدار عددی «'+(spec.labels[key]||key)+'» معتبر نیست.');return;}}
+ if(model.task==='classification'){
+  const score=model.predict(row),positive=score>=.5;
+  $('resultType').textContent='خروجی مدل طبقه‌بندی';
+  $('verdict').textContent=positive?spec.positive:spec.negative;
+  $('probText').textContent='امتیاز گرایش مدل به کلاس مثبت: '+formatNumber(score*100,1)+'٪ · آستانه تصمیم: ۵۰٪';
+  $('probBar').style.width=formatNumber(score*100,1)+'%';
+  $('reason').textContent='این نتیجه با یک مدل رگرسیون لجستیک آموزش‌دیده روی داده‌های CSV محاسبه شده است. دقت متوازن روی بخش آزمون: '+formatNumber(model.balancedAccuracy*100,1)+'٪. به‌دلیل وزن‌دهی متوازن کلاس‌ها، درصد نمایش‌داده‌شده امتیاز مدل است و احتمال آماری کالیبره‌شده محسوب نمی‌شود.';
+ }else{
+  const predicted=model.predict(row);$('resultType').textContent='خروجی مدل رگرسیون';$('verdict').textContent='ارزش تخمینی خانه: $'+formatNumber(predicted,0);$('probText').textContent='مقدار هدف در CSV بر حسب دلار آمریکا ثبت شده است.';$('probBar').style.width=Math.max(2,Math.min(100,(predicted/500000)*100))+'%';$('reason').textContent='مدل رگرسیون خطی با منظم‌سازی روی داده‌های مسکن کالیفرنیا آموزش دیده است. میانگین خطای مطلق روی داده آزمون: $'+formatNumber(model.mae,0)+' و ضریب تعیین R²: '+formatNumber(model.r2,3)+'.';
+ }
+ $('result').classList.add('show');$('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('predictBtn').addEventListener('click',runPrediction);
+$('resetBtn').addEventListener('click',()=>{if(state.model)makeForm(DATASETS[state.id],state.model.prep);$('result').classList.remove('show');});
+$('downloadCsv').addEventListener('click',()=>{if(!state.rows.length)return;const spec=DATASETS[state.id],csv=serializeCSV(state.headers,state.rows,spec.delimiter||',');const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=state.id+'.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);});
+document.querySelectorAll('.dataset').forEach(b=>b.addEventListener('click',()=>loadDataset(b.dataset.id)));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));const preview=b.dataset.tab==='preview';$('previewTab').style.display=preview?'block':'none';$('predictTab').style.display=preview?'none':'block';}));
+loadDataset('titanic');
+</script>
+</body></html>
