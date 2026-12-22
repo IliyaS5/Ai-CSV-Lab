@@ -119,16 +119,17 @@ function encode(row,spec,prep){
  for(const key of spec.categorical){const v=String(row[key]??'').trim()||'Unknown';const ls=prep.levels[key];let found=ls.indexOf(v);if(found<0)found=ls.length;x[p+found]=1;p+=ls.length+1;}
  return x;
 }
+function fieldId(key){return 'field_'+String(key).replace(/[^A-Za-z0-9_-]/g,'_');}
 function makeForm(spec,prep){
  const all=[...spec.numeric.map(key=>({key,type:'number'})),...spec.categorical.map(key=>({key,type:'select'}))];
  $('formFields').innerHTML=all.map(f=>{
   const label=spec.labels[f.key]||f.key;
-  if(f.type==='select'){const opts=prep.levels[f.key]||[];return '<div class="field"><label for="field_'+escapeHTML(f.key)+'">'+escapeHTML(label)+'</label><select id="field_'+escapeHTML(f.key)+'">'+opts.map((v,i)=>'<option value="'+escapeHTML(v)+'" '+(i===0?'selected':'')+'>'+escapeHTML(v)+'</option>').join('')+'<option value="__OTHER__">سایر / مقدار خارج از فهرست</option></select></div>';}
+  if(f.type==='select'){const opts=prep.levels[f.key]||[];return '<div class="field"><label for="'+fieldId(f.key)+'">'+escapeHTML(label)+'</label><select id="'+fieldId(f.key)+'">'+opts.map((v,i)=>'<option value="'+escapeHTML(v)+'" '+(i===0?'selected':'')+'>'+escapeHTML(v)+'</option>').join('')+'<option value="__OTHER__">سایر / مقدار خارج از فهرست</option></select></div>';}
   const st=prep.numeric[f.key],step=Math.abs(st.median)<1?'0.01':'1';const val=Number.isFinite(st.median)?Number(st.median.toFixed(3)):0;
-  return '<div class="field"><label for="field_'+escapeHTML(f.key)+'">'+escapeHTML(label)+'</label><input id="field_'+escapeHTML(f.key)+'" type="number" step="'+step+'" value="'+val+'" placeholder="مقدار را وارد کنید"></div>';
+  return '<div class="field"><label for="'+fieldId(f.key)+'">'+escapeHTML(label)+'</label><input id="'+fieldId(f.key)+'" type="number" step="'+step+'" value="'+val+'" placeholder="مقدار را وارد کنید"></div>';
  }).join('');
 }
-function getFormRow(spec){const row={};for(const k of spec.numeric){const el=$('field_'+k);row[k]=el?el.value:'';}for(const k of spec.categorical){const el=$('field_'+k);row[k]=el?el.value:'';}return row;}
+function getFormRow(spec){const row={};for(const k of spec.numeric){const el=$(fieldId(k));row[k]=el?el.value:'';}for(const k of spec.categorical){const el=$(fieldId(k));row[k]=el?el.value:'';}return row;}
 const pause=()=>new Promise(resolve=>setTimeout(resolve,0));
 async function fitModel(rows,spec,onProgress){
  const valid=[];for(let i=0;i<rows.length;i++){const y=rowTarget(rows[i],spec);if(y!==null&&Number.isFinite(y))valid.push(i);}
@@ -183,7 +184,7 @@ function serializeCSV(headers,rows,delimiter){const cell=v=>{const s=String(v??'
 function updateButtons(id){document.querySelectorAll('.dataset').forEach(b=>b.classList.toggle('active',b.dataset.id===id));}
 async function loadDataset(id){
  const token=++state.request;state.id=id;state.model=null;state.rows=[];state.headers=[];updateButtons(id);
- const spec=DATASETS[id];$('dataTitle').textContent=spec.title;$('dataDesc').textContent=spec.desc;$('datasetBadge').textContent='در حال بارگذاری';$('loading').classList.add('show');$('loading').textContent='در حال دریافت فایل CSV کامل…';$('modelStatus').textContent='در حال دریافت فایل داده‌ها.';$('formFields').innerHTML='';$('result').classList.remove('show');$('predictBtn').disabled=true;$('resetBtn').disabled=true;$('downloadCsv').disabled=true;$('trainingInfo').textContent='داده‌ها در حال دریافت هستند.';
+ activateTab('predict');const spec=DATASETS[id];$('dataTitle').textContent=spec.title;$('dataDesc').textContent=spec.desc;$('datasetBadge').textContent='در حال بارگذاری';$('loading').classList.add('show');$('loading').textContent='در حال دریافت فایل CSV کامل…';$('modelStatus').textContent='در حال دریافت فایل داده‌ها.';$('formFields').innerHTML='';$('result').classList.remove('show');$('predictBtn').disabled=true;$('resetBtn').disabled=true;$('downloadCsv').disabled=true;$('trainingInfo').textContent='داده‌ها در حال دریافت هستند.';
  try{
   const res=await fetch(spec.url,{cache:'no-store'});if(!res.ok)throw new Error('دریافت فایل ناموفق بود. وضعیت: '+res.status);
   const raw=await res.text();if(token!==state.request)return;state.raw=raw;
@@ -229,7 +230,7 @@ $('predictBtn').addEventListener('click',runPrediction);
 $('resetBtn').addEventListener('click',()=>{if(state.model)makeForm(DATASETS[state.id],state.model.prep);$('result').classList.remove('show');});
 $('downloadCsv').addEventListener('click',()=>{if(!state.rows.length)return;const spec=DATASETS[state.id],csv=serializeCSV(state.headers,state.rows,spec.delimiter||',');const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=state.id+'.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);});
 document.querySelectorAll('.dataset').forEach(b=>b.addEventListener('click',()=>loadDataset(b.dataset.id)));
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));const preview=b.dataset.tab==='preview';$('previewTab').style.display=preview?'block':'none';$('predictTab').style.display=preview?'none':'block';}));
+function activateTab(name){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));const preview=name==='preview';$('previewTab').style.display=preview?'block':'none';$('predictTab').style.display=preview?'none':'block';}document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.tab)));
 loadDataset('titanic');
 </script>
 </body></html>
