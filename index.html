@@ -47,7 +47,7 @@ main{max-width:1180px;margin:28px auto;padding:0 18px}.intro{display:flex;justif
 </div><div class="actions"><button class="btn" id="predictBtn">پیش‌بینی بقا</button><button class="btn secondary" id="resetBtn">بازنشانی</button></div>
 <div class="result" id="result"><span class="pill">نتیجه تخمینی مدل آموزشی</span><div class="big" id="verdict"></div><div id="probText" class="notice"></div><div class="prob"><div id="probBar"></div></div><div class="explain" id="reason"></div></div>
 <div class="notice">توجه: این پیش‌بینی، مدل واقعی آموزش‌دیده روی کل داده‌های تایتانیک نیست؛ از قواعد ساده و وزن‌دهی آموزشی بر اساس الگوهای تاریخی استفاده می‌کند. نتیجه قطعی یا قابل اتکا برای تصمیم واقعی نیست.</div>
-</div><div id="otherPredict" style="display:none" class="notice">این مجموعه‌داده برای مرور و دانلود آماده است. در این نسخه فرم پیش‌بینی تعاملی برای تایتانیک فعال است.</div>
+</div><div id="otherPredict" style="display:none"><div id="modelForm"></div><div class="result" id="modelResult"><span class="pill">نتیجه تخمینی مدل آموزشی</span><div class="big" id="modelVerdict"></div><div id="modelProb" class="notice"></div><div class="prob"><div id="modelBar"></div></div><div class="explain" id="modelReason"></div></div><div class="notice">این خروجی‌ها تخمین‌های آموزشی و مبتنی بر قواعد/الگوهای ساده همین داده‌های نمونه هستند؛ مدل آماری اعتبارسنجی‌شده یا هوش مصنوعی ابری نیستند و برای تصمیم‌های واقعی نباید به آن‌ها اتکا کرد.</div></div>
 </div></div>
 <div class="panel"><h3>درباره تحلیل</h3><p class="notice" style="margin:0">در این نسخه، مجموعه‌داده‌ها در خود کد سایت ذخیره شده‌اند و اطلاعاتی به سرور ارسال نمی‌شود. موتور پیش‌بینی تایتانیک یک تخمین ساده و شفاف است؛ اتصال به مدل یادگیری ماشین واقعی و تحلیل هوش مصنوعی ابری می‌تواند در مرحله بعد اضافه شود.</p></div>
 </section></div></main><div class="footer">AI CSV Lab · نسخه نمایشی تعاملی · داده‌های نمونه و آموزشی</div>
@@ -61,10 +61,65 @@ students:{title:'🎓 عملکرد دانشجویان',desc:'اطلاعات سا
 weather:{title:'🌦️ داده‌های آب‌وهوا',desc:'مشاهدات ساختگی دما، رطوبت، بارش و سرعت باد.',kind:'عددی',headers:['Date','City','TempC','Humidity','RainMM','WindKmh'],rows:[['2026-03-01','Berlin',8,72,2.1,14],['2026-03-02','Berlin',10,65,0,11],['2026-03-03','Leipzig',9,80,4.5,18],['2026-03-04','Leipzig',12,60,0,9],['2026-03-05','Munich',6,75,1.2,12],['2026-03-06','Munich',14,52,0,8],['2026-03-07','Berlin',15,48,0,7],['2026-03-08','Leipzig',11,88,7.8,22],['2026-03-09','Munich',13,55,0,10],['2026-03-10','Berlin',7,82,3.3,17],['2026-03-11','Leipzig',16,50,0,6],['2026-03-12','Munich',18,45,0,5]]}
 };
 let current='titanic';
-function render(id){current=id;let d=datasets[id];document.querySelectorAll('.dataset').forEach(b=>b.classList.toggle('active',b.dataset.id===id));document.getElementById('dataTitle').textContent=d.title;document.getElementById('dataDesc').textContent=d.desc;document.getElementById('rowTag').textContent=d.rows.length+' ردیف نمونه';document.getElementById('rowCount').textContent=d.rows.length;document.getElementById('colCount').textContent=d.headers.length;document.getElementById('dataKind').textContent=d.kind;document.getElementById('dataTable').innerHTML='<thead><tr>'+d.headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+d.rows.map(r=>'<tr>'+r.map(v=>'<td>'+(v===null?'—':v)+'</td>').join('')+'</tr>').join('')+'</tbody>';document.getElementById('titanicForm').style.display=id==='titanic'?'block':'none';document.getElementById('otherPredict').style.display=id==='titanic'?'none':'block';}
+function render(id){current=id;let d=datasets[id];document.querySelectorAll('.dataset').forEach(b=>b.classList.toggle('active',b.dataset.id===id));document.getElementById('dataTitle').textContent=d.title;document.getElementById('dataDesc').textContent=d.desc;document.getElementById('rowTag').textContent=d.rows.length+' ردیف نمونه';document.getElementById('rowCount').textContent=d.rows.length;document.getElementById('colCount').textContent=d.headers.length;document.getElementById('dataKind').textContent=d.kind;document.getElementById('dataTable').innerHTML='<thead><tr>'+d.headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+d.rows.map(r=>'<tr>'+r.map(v=>'<td>'+(v===null?'—':v)+'</td>').join('')+'</tr>').join('')+'</tbody>';document.getElementById('titanicForm').style.display=id==='titanic'?'block':'none';document.getElementById('otherPredict').style.display=id==='titanic'?'none':'block';if(id!=='titanic')renderPredictor(id);}
 document.querySelectorAll('.dataset').forEach(b=>b.addEventListener('click',()=>render(b.dataset.id)));
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));let p=b.dataset.tab==='preview';document.getElementById('previewTab').style.display=p?'block':'none';document.getElementById('predictTab').style.display=p?'none':'block'}));
 document.getElementById('downloadCsv').onclick=()=>{let d=datasets[current],csv=[d.headers,...d.rows].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download=current+'.csv';a.click();URL.revokeObjectURL(a.href)};
+
+function renderPredictor(id){
+ const forms={
+ sales:'<h3>پیش‌بینی فروش سفارش</h3><div class="formgrid"><div class="field"><label>دسته محصول</label><select id="mCategory"><option>Electronics</option><option>Home</option><option>Books</option><option>Fashion</option></select></div><div class="field"><label>منطقه</label><select id="mRegion"><option>North</option><option>South</option><option>East</option><option>West</option></select></div><div class="field"><label>تعداد واحد</label><input id="mUnits" type="number" min="1" value="3"></div><div class="field"><label>قیمت هر واحد</label><input id="mPrice" type="number" min="0.01" step="0.01" value="40"></div></div><div class="actions"><button class="btn" id="mPredict">تخمین فروش</button></div>',
+ finance:'<h3>ارزیابی ریسک تراکنش</h3><div class="formgrid"><div class="field"><label>نوع تراکنش</label><select id="mType"><option>Debit</option><option>Credit</option></select></div><div class="field"><label>مبلغ تراکنش</label><input id="mAmount" type="number" min="0" value="500"></div><div class="field"><label>حساب</label><select id="mAccount"><option>A-01</option><option>A-02</option><option>A-03</option><option>A-04</option></select></div></div><div class="actions"><button class="btn" id="mPredict">بررسی تراکنش</button></div>',
+ students:'<h3>پیش‌بینی قبولی دانشجو</h3><div class="formgrid"><div class="field"><label>ساعات مطالعه</label><input id="mHours" type="number" min="0" max="80" value="6"></div><div class="field"><label>درصد حضور</label><input id="mAttendance" type="number" min="0" max="100" value="80"></div><div class="field"><label>تکالیف انجام‌شده (از ۱۰)</label><input id="mAssignments" type="number" min="0" max="10" value="7"></div><div class="field"><label>نمره فعلی (اختیاری)</label><input id="mScore" type="number" min="0" max="100" value="70"></div></div><div class="actions"><button class="btn" id="mPredict">پیش‌بینی قبولی</button></div>',
+ weather:'<h3>پیش‌بینی احتمال بارندگی</h3><div class="formgrid"><div class="field"><label>شهر</label><select id="mCity"><option>Leipzig</option><option>Berlin</option><option>Munich</option></select></div><div class="field"><label>دما (°C)</label><input id="mTemp" type="number" min="-30" max="55" value="12"></div><div class="field"><label>رطوبت (%)</label><input id="mHumidity" type="number" min="0" max="100" value="75"></div><div class="field"><label>سرعت باد (km/h)</label><input id="mWind" type="number" min="0" max="200" value="12"></div></div><div class="actions"><button class="btn" id="mPredict">تخمین بارندگی</button></div>'
+ };
+ document.getElementById('modelForm').innerHTML=forms[id]||'';
+ document.getElementById('modelResult').classList.remove('show');
+ document.getElementById('mPredict').onclick=()=>{
+  let p=0,verdict='',reason='',label='';
+  const num=(x)=>Number(document.getElementById(x).value);
+  if(id==='sales'){
+   const u=num('mUnits'),price=num('mPrice'),cat=document.getElementById('mCategory').value,region=document.getElementById('mRegion').value;
+   if(!Number.isFinite(u)||!Number.isFinite(price)||u<1||price<=0){alert('تعداد و قیمت باید مثبت باشند.');return}
+   const revenue=u*price;
+   const avg={Electronics:270,Home:101,Books:56,Fashion:111}[cat];
+   p=Math.max(15,Math.min(95,50+(revenue-avg)/Math.max(avg,1)*18));
+   verdict='فروش برآوردی: '+revenue.toLocaleString('en-US',{maximumFractionDigits:2});
+   label='مبلغ فروش احتمالی (واحد پول مطابق ورودی)';
+   reason='محاسبه مبلغ بر اساس تعداد × قیمت واحد انجام شد. دسته محصول: '+cat+'؛ منطقه: '+region+'. شاخص نسبی فروش با میانگین همان دسته در ۱۲ ردیف نمونه مقایسه شده است. این پیش‌بینی زمانی نیست.';
+  }else if(id==='finance'){
+   const amount=num('mAmount'),type=document.getElementById('mType').value,account=document.getElementById('mAccount').value;
+   if(!Number.isFinite(amount)||amount<0){alert('مبلغ معتبر وارد کنید.');return}
+   const threshold=type==='Debit'?1200:2000;
+   p=Math.max(2,Math.min(98,amount>threshold?60+(amount-threshold)/threshold*25:amount>800?35:12));
+   verdict=p>=55?'نیازمند بررسی بیشتر':'ریسک غیرعادی پایین‌تر';
+   label='شاخص ریسک تقریبی: '+Math.round(p)+'٪';
+   reason='نوع: '+type+'؛ حساب: '+account+'؛ مبلغ با دامنه مبالغ تراکنش‌های نمونه مقایسه شده است. این امتیاز، تشخیص تقلب بانکی نیست و صرفاً یک هشدار ساده بر مبنای آستانه است.';
+  }else if(id==='students'){
+   const h=num('mHours'),a=num('mAttendance'),as=num('mAssignments'),s=num('mScore');
+   if([h,a,as,s].some(x=>!Number.isFinite(x))||h<0||h>80||a<0||a>100||as<0||as>10||s<0||s>100){alert('مقادیر واردشده خارج از محدوده مجاز است.');return}
+   const z=-5.0+.28*h+.045*a+.24*as+.025*s;
+   p=100/(1+Math.exp(-z));
+   verdict=p>=50?'احتمال قبولی بیشتر است':'احتمال عدم قبولی بیشتر است';
+   label='احتمال تخمینی قبولی: '+Math.round(p)+'٪';
+   reason='ساعات مطالعه، درصد حضور، تعداد تکالیف و نمره فعلی در یک امتیازدهی ساده ترکیب شدند. داده نمونه فقط ۱۲ دانشجو دارد؛ دقت تعمیم‌یافته از این نمونه قابل نتیجه‌گیری نیست.';
+  }else if(id==='weather'){
+   const t=num('mTemp'),h=num('mHumidity'),w=num('mWind'),city=document.getElementById('mCity').value;
+   if([t,h,w].some(x=>!Number.isFinite(x))||t< -30||t>55||h<0||h>100||w<0||w>200){alert('مقادیر آب‌وهوا معتبر نیستند.');return}
+   const z=-8+.075*h+.055*w-.035*Math.max(t-15,0)+.025*Math.max(10-t,0);
+   p=100/(1+Math.exp(-z));
+   verdict=p>=50?'احتمال بارندگی بیشتر است':'احتمال هوای بدون بارش بیشتر است';
+   label='احتمال تخمینی بارندگی: '+Math.round(p)+'٪';
+   reason='دما، رطوبت و سرعت باد برای '+city+' بررسی شدند. این امتیاز از یک رابطه ابتکاری آموزشی استفاده می‌کند و پیش‌بینی هواشناسی واقعی یا متصل به داده زنده نیست.';
+  }
+  document.getElementById('modelResult').classList.add('show');
+  document.getElementById('modelVerdict').textContent=verdict;
+  document.getElementById('modelProb').textContent=label;
+  document.getElementById('modelBar').style.width=Math.round(p)+'%';
+  document.getElementById('modelReason').textContent=reason;
+ };
+}
+
 document.getElementById('predictBtn').onclick=()=>{let age=Number(document.getElementById('age').value),sex=document.getElementById('sex').value,cls=Number(document.getElementById('pclass').value),fam=Number(document.getElementById('family').value),fare=Number(document.getElementById('fare').value),emb=document.getElementById('embarked').value;if(!Number.isFinite(age)||age<0||age>100||fam<0||fare<0){alert('لطفاً مقادیر معتبر وارد کنید.');return}
 let score=-1.05;if(sex==='female')score+=2.35;else score-=.15;if(cls===1)score+=1.05;else if(cls===2)score+=.45;else score-=.45;if(age<10)score+=.9;else if(age>60)score-=.35;if(fam>=1&&fam<=3)score+=.25;else if(fam>=5)score-=.65;if(fare>50)score+=.25;if(emb==='C')score+=.12;let prob=1/(1+Math.exp(-score));let pct=Math.round(prob*100);let survived=prob>=.5;document.getElementById('result').classList.add('show');document.getElementById('verdict').textContent=survived?'احتمال بقا بیشتر است 🟢':'احتمال عدم بقا بیشتر است 🔴';document.getElementById('probText').textContent='احتمال تخمینی بقا: '+pct+'٪ (صرفاً خروجی مدل ساده آموزشی)';document.getElementById('probBar').style.width=pct+'%';let reasons=[];reasons.push(sex==='female'?'جنسیت زن در این تخمین امتیاز مثبت دارد.':'جنسیت مرد در این تخمین امتیاز کمتری دارد.');reasons.push('کلاس '+cls+' بلیت در امتیازدهی لحاظ شد.');if(age<10)reasons.push('سن کم امتیاز مثبت دارد.');if(fam>=5)reasons.push('تعداد زیاد همراهان خانوادگی امتیاز را کاهش داده است.');if(fare>50)reasons.push('قیمت بالاتر بلیت اندکی امتیاز مثبت دارد.');document.getElementById('reason').innerHTML='دلایل مؤثر در تخمین:<br>• '+reasons.join('<br>• ');};
 document.getElementById('resetBtn').onclick=()=>{document.getElementById('age').value=25;document.getElementById('sex').value='female';document.getElementById('pclass').value=3;document.getElementById('family').value=0;document.getElementById('embarked').value='S';document.getElementById('fare').value=15;document.getElementById('result').classList.remove('show')};
